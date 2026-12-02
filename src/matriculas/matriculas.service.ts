@@ -18,7 +18,7 @@ export class MatriculasService {
 
   findMine(userId: number) {
     return this.prisma.matricula.findMany({
-      where: { id: userId },
+      where: { userId },
       include: { curso: true },
     });
   }
@@ -47,7 +47,10 @@ export class MatriculasService {
   async update(id: number, updateMatriculaDto: UpdateMatriculaDto) {
     const matricula = await this.findOne(id);
 
-    if (updateMatriculaDto.estado === 'APROBADA') {
+    if (
+      updateMatriculaDto.estado === 'APROBADA' &&
+      matricula.estado !== 'APROBADA'
+    ) {
       await this.prisma.curso.update({
         where: { id: matricula.cursoId },
         data: { cupos: { decrement: 1 } },
