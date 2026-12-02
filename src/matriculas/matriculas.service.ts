@@ -9,7 +9,10 @@ export class MatriculasService {
 
   findAll() {
     return this.prisma.matricula.findMany({
-      include: { curso: true, user: { select: { id: true, name: true, email: true } } },
+      include: {
+        curso: true,
+        user: { select: { id: true, name: true, email: true } },
+      },
     });
   }
 
@@ -21,7 +24,7 @@ export class MatriculasService {
   }
 
   async findOne(id: number) {
-    const matricula = await this.prisma.matricula.findUniqe({
+    const matricula = await this.prisma.matricula.findUnique({
       where: { id },
       include: { curso: true },
     });
